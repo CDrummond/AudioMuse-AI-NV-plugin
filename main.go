@@ -338,6 +338,10 @@ func filter(track audioMuseTrackResponse, processOpts processOptions) bool {
 	if processOpts.MinDuration > 0 || processOpts.MaxDuration > 0 || processOpts.FilterXmas || len(processOpts.ExcludeAlbums) > 0 || nil != processOpts.GenresInGroups || nil != processOpts.SeedGenres {
 		navTrack := getTrackByID(track.ItemID)
 		if navTrack != nil {
+			if inSet(navTrack.AlbumArtist, processOpts.ExcludeArtists) {
+				logExclude("AlbumArtist", track, navTrack)
+				return true
+			}
 			if processOpts.ExcludeExplict && len(navTrack.ExplicitStatus) > 0 {
 				logExclude("Explicit", track, navTrack)
 				return true
